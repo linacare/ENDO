@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Endometriosis Education"
+description = "A responsive educational website that explains endometriosis, its symptoms, diagnosis, treatment, statistics, and trusted sources for students and the public."
+version = "1.0.0"
+id = "artifacts/endometriosis-education"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21731
+
+[services.development]
+run = "pnpm --filter @workspace/endometriosis-education run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/endometriosis-education", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/endometriosis-education/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21731"
+BASE_PATH = "/"
